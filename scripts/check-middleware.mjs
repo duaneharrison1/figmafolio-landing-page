@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const mw = readFileSync("middleware.ts", "utf8");
-const prefixes = ["blog", "features", "ph"];
+const prefixes = ["blog", "features", "ph", "in"];
 const missing = [];
 for (const f of readdirSync("src/pages")) {
   if (statSync(join("src/pages", f)).isDirectory()) continue;

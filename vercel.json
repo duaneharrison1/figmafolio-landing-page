@@ -17,12 +17,12 @@
     },
     {
       "source": "/features/user-testing",
-      "destination": "https://aeroapp.ai",
+      "destination": "https://aeroapp.ai/guides/user-test-a-figma-prototype/",
       "permanent": true
     },
     {
       "source": "/blog/user-testing-vs-maze",
-      "destination": "https://aeroapp.ai",
+      "destination": "https://aeroapp.ai/alternatives/maze/",
       "permanent": true
     },
     {
