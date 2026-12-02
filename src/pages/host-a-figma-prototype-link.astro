@@ -1,0 +1,117 @@
+---
+// SEO use-case page: hosting a Figma link. Facts: docs/figmafolio/PRODUCT.md. No price comparison is claimed.
+// Built only from kit parts and tokens (npm run check:style).
+import Layout from "@/layouts/Layout.astro";
+import { Image } from "astro:assets";
+import img from "@/assets/multiple_project_landing.png";
+import Hero from "@/components/kit/Hero.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Card from "@/components/kit/Card.astro";
+import Steps from "@/components/kit/Steps.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import PriceLine from "@/components/kit/PriceLine.astro";
+import Cta from "@/components/kit/Cta.astro";
+import Answer from "@/components/kit/Answer.astro";
+import { APP_SIGNUP_URL, PRICE_FOOTNOTE } from "@/data/plans";
+
+const faq = [
+  {
+    "q": "Do I have to host the prototype myself?",
+    "a": "No. Figmafolio hosts the site address. The site embeds your live Figma prototype, which stays in Figma."
+  },
+  {
+    "q": "Is it free?",
+    "a": "Free for 7 days, then from $3 a month. After 7 days your site goes offline until you choose a plan."
+  },
+  {
+    "q": "Can I use my own domain?",
+    "a": "Yes, on the Solo and Pro plans."
+  },
+  {
+    "q": "Can I password protect it?",
+    "a": "Yes, on every paid plan."
+  },
+  {
+    "q": "Can I use a different prototype on phones?",
+    "a": "Yes. Add a desktop prototype and a mobile one, on one link."
+  },
+  {
+    "q": "Do changes in Figma show on the site?",
+    "a": "Yes. The site embeds the live prototype, so changes show without publishing again."
+  },
+  {
+    "q": "Can anyone open the link?",
+    "a": "Anyone who can open the Figma prototype can open your site. Figmafolio checks the link as you paste it and warns you if a stranger cannot open it."
+  }
+];
+---
+
+<Layout
+  title="Host a Figma prototype link"
+  description="Give a Figma prototype link its own site address, with desktop and mobile versions, a password and your own domain. Free for 7 days, then from $3 a month."
+>
+  <Hero
+    eyebrow="Hosting a Figma link"
+    title="Host a Figma prototype link as its own site"
+    lede="Paste a Figma prototype link and Figmafolio gives it a site address you can share, with desktop and mobile versions on one link."
+  >
+    <Button href={APP_SIGNUP_URL}>Get started</Button>
+    <Button href="/how-it-works" variant="secondary">See how it works</Button>
+    <Image slot="visual" src={img} alt="A library of published prototype sites" width={420} class="h-auto w-full max-w-sm" />
+  </Hero>
+
+  <Answer
+    question="How do I host a Figma prototype link as a website?"
+    answer="Paste the prototype link into Figmafolio. It gives you a live site address that shows your prototype, with options for a password, your own domain and separate desktop and mobile prototypes. It does not convert the design to code."
+    href="/figma-prototype-to-website"
+    linkText="Read how a prototype becomes a site"
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">How it works</h2>
+    <Steps
+      items={[
+  {
+    "title": "Share the prototype in Figma",
+    "text": "Set it so anyone with the link can view it."
+  },
+  {
+    "title": "Paste the link",
+    "text": "Figmafolio checks the link as you paste it and tells you if a stranger cannot open it.",
+    "mini": "publish"
+  },
+  {
+    "title": "Share the address",
+    "text": "Send the site link, or add your own domain on the Solo and Pro plans.",
+    "mini": "site-link"
+  }
+]}
+    />
+  </Section>
+
+  <Section tone="surface" width="wide">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">What the address gives you</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      <Card title="Desktop and mobile on one link">The site chooses by screen size.</Card>
+      <Card title="Password and your own domain">Password on every paid plan, your own domain on Solo and Pro.</Card>
+      <Card title="Changes show without republishing">The site embeds the live prototype.</Card>
+    </div>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+  </Section>
+
+  <Section tone="surface">
+    <PriceLine footnote={false} />
+    <p class="mt-2 text-sm text-ff-muted">{PRICE_FOOTNOTE} See <a class="text-ff-brand-hover underline" href="/pricing">pricing</a> for each plan.</p>
+    <div class="mt-4"><LastChecked date="2026-12-01" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>

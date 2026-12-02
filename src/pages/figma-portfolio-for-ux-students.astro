@@ -1,0 +1,121 @@
+---
+// SEO use-case page: UX students. Facts: docs/figmafolio/PRODUCT.md. No student discount exists, so none is claimed.
+// Built only from kit parts and tokens (npm run check:style).
+import Layout from "@/layouts/Layout.astro";
+import { Image } from "astro:assets";
+import img from "@/assets/multiple_project_landing.png";
+import Hero from "@/components/kit/Hero.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Card from "@/components/kit/Card.astro";
+import Steps from "@/components/kit/Steps.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import PriceLine from "@/components/kit/PriceLine.astro";
+import Cta from "@/components/kit/Cta.astro";
+import Answer from "@/components/kit/Answer.astro";
+import { APP_SIGNUP_URL, PRICE_FOOTNOTE } from "@/data/plans";
+
+const faq = [
+  {
+    "q": "Is there a student discount?",
+    "a": "No. There is a free 7 day trial, then plans from $3 a month. See the pricing page for what each plan includes."
+  },
+  {
+    "q": "Do I need to code?",
+    "a": "No. You paste a Figma prototype link and Figmafolio gives you a live site address. The site shows your prototype, so it is not a coded website."
+  },
+  {
+    "q": "Can I show case studies?",
+    "a": "Figmafolio publishes a Figma prototype as it is. Build your portfolio and case studies as a prototype in Figma, then paste the link. It does not add a case study layout of its own."
+  },
+  {
+    "q": "Will it work on phones?",
+    "a": "Yes. Add a desktop prototype and a mobile one. The site picks the right one by screen size, on one link."
+  },
+  {
+    "q": "Can I use my own domain?",
+    "a": "Yes, on the Solo and Pro plans. On Basic you keep a Figmafolio address."
+  },
+  {
+    "q": "What happens after the 7 day trial?",
+    "a": "Your site goes offline until you choose a plan. Basic keeps one site online from $3 a month."
+  },
+  {
+    "q": "Can I put a password on a project for an interview?",
+    "a": "Yes, on every paid plan. Useful for work under NDA or a take-home task."
+  },
+  {
+    "q": "What if a recruiter cannot open my prototype?",
+    "a": "Figmafolio checks the link as you paste it. If a stranger cannot open the prototype, a note and a share guide appear."
+  }
+];
+---
+
+<Layout
+  title="Figma portfolio for UX students"
+  description="Share your Figma UX portfolio as a live site with one link. Desktop and mobile versions, optional password. Free for 7 days, then $3 a month."
+>
+  <Hero
+    eyebrow="For UX students"
+    title="A portfolio site for UX students, made in Figma"
+    lede="Design your portfolio as a Figma prototype, paste the link, and send recruiters one address. No code, and edits in Figma show on the site."
+  >
+    <Button href={APP_SIGNUP_URL}>Get started</Button>
+    <Button href="/how-it-works" variant="secondary">See how it works</Button>
+    <Image slot="visual" src={img} alt="A library of published prototype sites" width={420} class="h-auto w-full max-w-sm" />
+  </Hero>
+
+  <Answer
+    question="Can a UX student make a portfolio website from Figma?"
+    answer="Yes. Build the portfolio as a Figma prototype, paste its link into Figmafolio and you get a live site address to put on a CV or application. It shows your prototype as it is, so it is not a coded website."
+    href="/free-figma-portfolio-website"
+    linkText="Read about the free trial and plans"
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">How to publish your portfolio</h2>
+    <Steps
+      items={[
+  {
+    "title": "Design it in Figma",
+    "text": "Make your portfolio and case studies as a prototype. Share it so anyone with the link can view it."
+  },
+  {
+    "title": "Paste the link",
+    "text": "Figmafolio checks the link as you paste it. If a stranger cannot open it, you get a note and a share guide.",
+    "mini": "publish"
+  },
+  {
+    "title": "Put the address on your CV",
+    "text": "Your site is live. Add your own domain on the Solo and Pro plans.",
+    "mini": "site-link"
+  }
+]}
+    />
+  </Section>
+
+  <Section tone="surface" width="wide">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">What helps when you are applying</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      <Card title="One link to send">Recruiters open one address and see your prototype.</Card>
+      <Card title="Edits show without republishing">Fix a case study in Figma and the site shows it.</Card>
+      <Card title="Password for take-home work">Lock a project you cannot show in public. Available on every paid plan.</Card>
+    </div>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+  </Section>
+
+  <Section tone="surface">
+    <PriceLine footnote={false} />
+    <p class="mt-2 text-sm text-ff-muted">{PRICE_FOOTNOTE} See <a class="text-ff-brand-hover underline" href="/pricing">pricing</a> for each plan.</p>
+    <div class="mt-4"><LastChecked date="2026-12-01" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>
