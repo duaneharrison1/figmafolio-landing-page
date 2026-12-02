@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "You can remove or switch a custom domain yourself"
-snippet: "A domain can now be released from a site without asking us."
+title: "Remove or switch a custom domain yourself"
+snippet: "Release a custom domain from a site yourself, then use it on another site, in a few clicks and with no support request."
 image:
   src: "/figmafolio-favicon.png"
   alt: "Figmafolio"

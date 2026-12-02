@@ -22,7 +22,7 @@ import favicon from "@/assets/custom_favicon_landing.png";
 import password from "@/assets/password_protection_landing.png";
 import sites from "@/assets/multiple_project_landing.png";
 import { APP_SIGNUP_URL } from "@/data/plans";
-import { PH_ALTERNATES } from "@/data/locales";
+import { LOCALE_ALTERNATES } from "@/data/locales";
 import { getRegionalPrices, usd } from "@/data/regional-prices";
 
 const prices = await getRegionalPrices();
@@ -55,7 +55,7 @@ const faq = [
 ];
 ---
 
-<Layout alternates={PH_ALTERNATES} title="Figma portfolio website sa Pilipinas" description={description}>
+<Layout alternates={LOCALE_ALTERNATES} title="Figma portfolio website sa Pilipinas" description={description}>
   <Hero
     eyebrow="Figmafolio sa Pilipinas"
     title="Paste your link. Live na ang portfolio mo."

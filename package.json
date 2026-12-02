@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-style.mjs && node scripts/check-middleware.mjs && astro build && node scripts/normalise-links.mjs",
+    "build": "node scripts/check-style.mjs && node scripts/check-middleware.mjs && astro build && node scripts/normalise-links.mjs && node scripts/check-seo.mjs && node scripts/check-structure.mjs",
     "check:style": "node scripts/check-style.mjs",
     "check:middleware": "node scripts/check-middleware.mjs",
     "preview": "astro preview",

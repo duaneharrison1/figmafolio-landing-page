@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "www now works with your custom domain"
-snippet: "Add example.com and www.example.com now opens it too."
+snippet: "Add example.com as your custom domain and www.example.com now opens your site too, with nothing extra to set up."
 image:
   src: "/figmafolio-favicon.png"
   alt: "Figmafolio"

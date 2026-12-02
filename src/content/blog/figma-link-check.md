@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Figmafolio now checks your Figma link is shared"
-snippet: "Paste a link and Figmafolio tells you if visitors can open it."
+snippet: "Paste your Figma link and Figmafolio tells you straight away if visitors can open it, before you share it."
 image:
   src: "/figmafolio-favicon.png"
   alt: "Figmafolio"

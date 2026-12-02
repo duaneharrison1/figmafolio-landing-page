@@ -16,7 +16,7 @@ export default function middleware(request: Request) {
   }
 
   // Prefix matches (blog, features, country pages)
-  const landingPagePrefixes = ["/blog", "/features", "/ph"];
+  const landingPagePrefixes = ["/blog", "/features", "/ph", "/in"];
   for (const prefix of landingPagePrefixes) {
     if (pathname === prefix || pathname.startsWith(prefix + "/")) {
       return;

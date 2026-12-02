@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Your own favicon"
-snippet: "Put your own icon in the browser tab, on every paid plan."
+snippet: "Put your own icon in the browser tab so your prototype or portfolio looks like yours. Available on every paid plan."
 image:
   src: "/figmafolio-favicon.png"
   alt: "Figmafolio"
