@@ -1,0 +1,159 @@
+---
+// Country page for India: a normal Figmafolio page in Indian English with a few light Hinglish words, and the local price.
+// Facts: docs/figmafolio/PRODUCT.md (By plan) and the live price record (src/data/regional-prices.ts).
+// India is in the price record's "TH" tier (TH, VN, ID, IN, NG), so the prices below are that tier's.
+// Words: docs/figmafolio/TONE_OF_VOICE.md, "Local pages". The Hinglish words were drafted by Claude and
+// MUST be read by an Indian English speaker before this page goes live (see DECISIONS.md).
+// Billing is in US dollars everywhere, so no rupee amount appears: none is true.
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Card from "@/components/kit/Card.astro";
+import ComparisonTable from "@/components/kit/ComparisonTable.astro";
+import PlanCard from "@/components/kit/PlanCard.astro";
+import Steps from "@/components/kit/Steps.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import Cta from "@/components/kit/Cta.astro";
+import { Image } from "astro:assets";
+import responsive from "@/assets/publish_as_responsive_landing.png";
+import domain from "@/assets/landing_custom_domain.png";
+import favicon from "@/assets/custom_favicon_landing.png";
+import password from "@/assets/password_protection_landing.png";
+import sites from "@/assets/multiple_project_landing.png";
+import { APP_SIGNUP_URL } from "@/data/plans";
+import { LOCALE_ALTERNATES } from "@/data/locales";
+import { getRegionalPrices, usd } from "@/data/regional-prices";
+
+const prices = await getRegionalPrices();
+const tier = prices.tiers.TH;
+const lowest = usd(tier.basic.monthly);
+
+const description = `Turn your Figma prototype into a live website. Free for the first 7 days, then from ${lowest} a month. Built for freelancers and students.`;
+
+const faq = [
+  {
+    q: "How much does Figmafolio cost in India?",
+    a: `The first 7 days are free. After that, Basic is ${usd(tier.basic.monthly)} a month, Solo is ${usd(tier.solo.monthly)} and Pro is ${usd(tier.pro.monthly)}. It costs less when you pay yearly.`,
+  },
+  {
+    q: "Can I pay in rupees?",
+    a: "No. Billing is in US dollars. Your card issuer does the conversion, and some banks add a small conversion fee.",
+  },
+  {
+    q: "What happens after the 7 days?",
+    a: "Your site goes offline for visitors until you choose a plan. The 7 days start with your first site, or at sign-up if you have no site yet.",
+  },
+  {
+    q: "Which plan do I need for my own domain?",
+    a: "Solo or Pro. Basic is for one site without the Figmafolio label.",
+  },
+  {
+    q: "Can the price change?",
+    a: "It can. The price at checkout is the final one.",
+  },
+];
+---
+<Layout alternates={LOCALE_ALTERNATES} title="Figma portfolio website for India" description={description}>
+  <Hero
+    eyebrow="Figmafolio in India"
+    title="Paste your link. Portfolio live ho jaata hai."
+    lede={`Turn your Figma prototype into a live website, no coding. Free for the first 7 days, then from ${lowest} a month.`}
+  >
+    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href="#pricing" variant="secondary">See the plans</Button>
+    <Image slot="visual" src={responsive} alt="A Figma prototype shown on desktop and phone as a live website" width={520} class="h-auto w-full max-w-md" />
+  </Hero>
+
+  <Section width="wide" tone="surface">
+    <div class="mx-auto max-w-ff-measure text-center">
+      <h2>Why Figmafolio?</h2>
+      <p class="mt-3 text-lg text-ff-muted">No coding. Update in Figma and the site updates too.</p>
+    </div>
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <Card title="Custom domain" image={domain}>Your own domain, like yourname.com. On Solo and Pro.</Card>
+      <Card title="One link for every screen" image={responsive}>One link for desktop and mobile. The site picks the right one by screen size.</Card>
+      <Card title="Custom favicon" image={favicon}>Your own icon in the browser tab, so the site looks like yours.</Card>
+      <Card title="Password protection" image={password}>Lock client work or an NDA project with a password.</Card>
+      <Card title="Many sites, one account" image={sites}>1 site on Basic, 3 on Solo, and no limit on Pro.</Card>
+      <Card title="Analytics" icon="bars">See who opens your site, where they came from and what they use. On Solo and Pro.</Card>
+    </div>
+  </Section>
+
+  <Section width="wide" id="pricing">
+    <div class="mx-auto max-w-ff-measure text-center">
+      <h2>Simple pricing</h2>
+      <p class="mt-3 text-lg text-ff-muted">One price per plan, in US dollars. The first 7 days are free, and you can try every feature of the plan you pick.</p>
+    </div>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <PlanCard
+        name="Basic"
+        price={usd(tier.basic.monthly)}
+        blurb="For one site without the Figmafolio label."
+        points={["1 site", "Password protection", "Custom favicon", "No Figmafolio label"]}
+      />
+      <PlanCard
+        name="Solo"
+        price={usd(tier.solo.monthly)}
+        blurb="Up to 3 sites, with a custom domain and analytics."
+        points={["3 sites", "Custom domain", "Analytics", "Everything in Basic"]}
+      />
+      <PlanCard
+        name="Pro"
+        price={usd(tier.pro.monthly)}
+        blurb="No limit on sites, with every feature."
+        points={["No limit on sites", "Custom domain", "Analytics", "Everything in Basic"]}
+      />
+    </div>
+    <div class="mt-10">
+      <ComparisonTable
+        caption="What the free trial includes"
+        columns={["Basic", "Solo", "Pro"]}
+        rows={[
+          { label: "7-day free trial", cells: ["Yes", "Yes", "Yes"] },
+          { label: "Custom domain", cells: ["No", "Yes", "Yes"] },
+          { label: "Analytics", cells: ["No", "Yes", "Yes"] },
+        ]}
+      />
+    </div>
+    <p class="mx-auto mt-8 max-w-ff-measure text-center text-sm text-ff-muted">
+      Billing is in US dollars, so your card issuer does the conversion. It costs less when you pay yearly. The price at checkout is the final one.
+    </p>
+  </Section>
+
+  <Section width="wide" tone="surface">
+    <div class="mx-auto max-w-ff-measure text-center"><h2>How it works</h2></div>
+    <div class="mx-auto mt-12 max-w-4xl">
+      <Steps
+        items={[
+          { title: "Paste your Figma prototype link", text: "Copy the prototype link and paste it into Figmafolio.", mini: "publish" },
+          { title: "Pick a plan", text: "Start with the free 7 days. You can upgrade any time." },
+          { title: "Share the link", text: "Put it on your CV or profile, or send it to a client. Bas ek link.", mini: "site-link" },
+        ]}
+      />
+    </div>
+    <p class="mx-auto mt-10 max-w-ff-measure text-center text-ff-muted">
+      Want the detail? Read how to <a class="text-ff-brand-hover underline" href="/figma-prototype-to-website">turn a Figma prototype into a website</a>, or how to use <a class="text-ff-brand-hover underline" href="/figma-portfolio-own-domain">your own domain</a>.
+    </p>
+  </Section>
+
+  <Section width="wide">
+    <div class="mx-auto max-w-ff-measure text-center"><h2>Who is it for?</h2></div>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <Card title="Freelancers">One link for your client abroad. Add a password when the work is private.</Card>
+      <Card title="Students">Put your case study online and add the link to your CV.</Card>
+      <Card title="Job applications">Add the link to applications and profiles. It opens in the browser, with nothing to install.</Card>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="mb-8 text-center">Questions</h2>
+    <Faq items={faq} />
+  </Section>
+
+  <Section width="wide">
+    <Cta title="Try it free for 7 days" text="Paste your link and share it." label="Start the 7-day trial" price={false} />
+    <div class="mt-6 text-center"><LastChecked date={prices.checkedOn} /></div>
+  </Section>
+</Layout>

@@ -25,8 +25,13 @@ const FALLBACK: RegionalPrices = {
       solo: { monthly: "$3", yearly: "$2.33", yearlyTotal: "$28" },
       pro: { monthly: "$9.50", yearly: "$7.58", yearlyTotal: "$91" },
     },
+    TH: {
+      basic: { monthly: "$1", yearly: "", yearlyTotal: "" },
+      solo: { monthly: "$2", yearly: "", yearlyTotal: "" },
+      pro: { monthly: "$6", yearly: "", yearlyTotal: "" },
+    },
   },
-  countries: { PH: ["PH", "MY", "CN", "AR", "BR"] },
+  countries: { PH: ["PH", "MY", "CN", "AR", "BR"], TH: ["TH", "VN", "ID", "IN", "NG"] },
   checkedOn: "2026-11-21",
   live: false,
 };
@@ -60,7 +65,7 @@ async function read(): Promise<RegionalPrices> {
       }
       tiers[tier] = out;
     }
-    if (!tiers.US || !tiers.PH) return FALLBACK;
+    if (!tiers.US || !tiers.PH || !tiers.TH) return FALLBACK;
 
     const countries: Record<string, string[]> = {};
     for (const [tier, value] of Object.entries<any>(tierFields ?? {})) {
