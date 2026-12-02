@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Use your own domain"
-snippet: "Show your prototype at yourname.com. On the Solo and Pro plans."
+snippet: "Show your Figma prototype at yourname.com instead of a Figmafolio address. Available on the Solo and Pro plans."
 image:
   src: "/figmafolio-favicon.png"
   alt: "Figmafolio"

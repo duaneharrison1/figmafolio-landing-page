@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Continue with Google"
-snippet: "Sign up and log in with your Google account."
+snippet: "Sign up and log in to Figmafolio with your Google account. No new password to remember, and your existing sites stay linked."
 image:
   src: "/figmafolio-favicon.png"
   alt: "Figmafolio"

@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Manage, cancel or resume your plan from the billing page"
+title: "Manage, cancel or resume your plan yourself"
 snippet: "See your next billing date, open billing, cancel, and reactivate before the period ends."
 image:
   src: "/figmafolio-favicon.png"
