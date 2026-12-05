@@ -16,6 +16,18 @@ Yes, on the Solo and Pro plans.
 **Can I password protect a site?**
 Yes, on the Basic, Solo and Pro plans. The password protects the Figmafolio site, not the Figma prototype behind it.
 
+**Can I set my own favicon and remove the Figmafolio label?**
+Yes. A custom favicon and removing the "Made with Figmafolio" label are on the Basic, Solo and Pro plans.
+
+**How many sites can I have?**
+One site on the free trial and Basic, three on Solo, no limit on Pro.
+
+**Can I keep a portfolio private for clients?**
+Yes, with a password on the Basic, Solo and Pro plans. The password protects the Figmafolio site, not the Figma link behind it.
+
+**How is it different from publishing with Figma itself?**
+Figma Sites and Figma Make build websites and apps inside Figma. Figmafolio takes a Figma prototype you already have and puts it online as it is, with a custom domain, password and favicon, from $3 a month.
+
 **Can I have one link for desktop and mobile?**
 Yes. Add a desktop prototype and a mobile prototype to one site. The site shows one by screen size, and you choose the breakpoint.
 
@@ -29,15 +41,24 @@ See the comparison page. Figma Sites builds real web pages; Figmafolio publishes
 It does not build real web pages, export code, or make a sitemap or RSS feed for your site. It does not promise search rankings. User testing moved to Aero.
 
 ## Pages worth reading
-- [Figma prototype to website](https://www.figmafolio.com/figma-prototype-to-website)
-- [Figma portfolio on your own domain](https://www.figmafolio.com/figma-portfolio-own-domain)
-- [Is Figmafolio free?](https://www.figmafolio.com/is-figmafolio-free)
+- [Figma prototype to website](https://www.figmafolio.com/figma-prototype-to-website/)
+- [Figma portfolio on your own domain](https://www.figmafolio.com/figma-portfolio-own-domain/)
+- [Is Figmafolio free?](https://www.figmafolio.com/is-figmafolio-free/)
 - [Figmafolio price in the Philippines](https://www.figmafolio.com/ph/)
-- [Figma Sites alternative](https://www.figmafolio.com/figma-sites-alternative)
-- [Features](https://www.figmafolio.com/features)
-- [The Figma plugin](https://www.figmafolio.com/features/figma-plugin)
-- [Edits show without republishing](https://www.figmafolio.com/features/live-updates)
-- [Siter alternative](https://www.figmafolio.com/siter-alternative)
-- [Carrd alternative](https://www.figmafolio.com/carrd-alternative)
-- [Blog](https://www.figmafolio.com/blog)
-- [Pricing](https://www.figmafolio.com/pricing)
+- [Figma Sites alternative](https://www.figmafolio.com/figma-sites-alternative/)
+- [Features](https://www.figmafolio.com/features/)
+- [The Figma plugin](https://www.figmafolio.com/features/figma-plugin/)
+- [Edits show without republishing](https://www.figmafolio.com/features/live-updates/)
+- [Custom domain for a Figma prototype](https://www.figmafolio.com/figma-custom-domain/)
+- [Password protect a Figma prototype](https://www.figmafolio.com/password-protect-figma-prototype/)
+- [Custom favicon for a Figma prototype](https://www.figmafolio.com/figma-favicon/)
+- [Private Figma portfolio for clients](https://www.figmafolio.com/private-figma-portfolio-for-clients/)
+- [Host a Figma prototype link](https://www.figmafolio.com/host-a-figma-prototype-link/)
+- [Figma portfolio for UX students](https://www.figmafolio.com/figma-portfolio-for-ux-students/)
+- [Anima alternative](https://www.figmafolio.com/anima-alternative/)
+- [Framer alternative](https://www.figmafolio.com/framer-alternative/)
+- [UXfolio alternative](https://www.figmafolio.com/uxfolio-alternative/)
+- [Siter alternative](https://www.figmafolio.com/siter-alternative/)
+- [Carrd alternative](https://www.figmafolio.com/carrd-alternative/)
+- [Blog](https://www.figmafolio.com/blog/)
+- [Pricing](https://www.figmafolio.com/pricing/)
