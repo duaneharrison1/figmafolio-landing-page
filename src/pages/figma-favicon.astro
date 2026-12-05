@@ -1,0 +1,105 @@
+---
+// SEO page: a custom favicon for a Figma prototype site. Facts: docs/figmafolio/PRODUCT.md (By plan) and the Figmafolio blog posts. No price comparison or ranking claim.
+// Built only from kit parts and tokens (npm run check:style).
+import Layout from "@/layouts/Layout.astro";
+import FaviconMini from "@/components/kit/FaviconMini.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Card from "@/components/kit/Card.astro";
+import Steps from "@/components/kit/Steps.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import PriceLine from "@/components/kit/PriceLine.astro";
+import Cta from "@/components/kit/Cta.astro";
+import Answer from "@/components/kit/Answer.astro";
+import { APP_SIGNUP_URL, PRICE_FOOTNOTE } from "@/data/plans";
+
+const faq = [
+  {
+    "q": "Which plans have a custom favicon?",
+    "a": "Basic, Solo and Pro. The 7-day trial does not include it."
+  },
+  {
+    "q": "Does it change the page title?",
+    "a": "No. It changes the small icon in the browser tab only."
+  },
+  {
+    "q": "Can I remove the Made with Figmafolio label?",
+    "a": "Yes, on Basic, Solo and Pro."
+  },
+  {
+    "q": "Can I use my own domain too?",
+    "a": "Yes, on the Solo and Pro plans."
+  }
+];
+---
+
+<Layout
+  title="Custom favicon for a Figma site"
+  description="Put your own icon in the browser tab of your Figma prototype site, and remove the Made with Figmafolio label. On the Basic, Solo and Pro plans."
+>
+  <Hero
+    eyebrow="Custom favicon for Figma"
+    title="Add your own favicon to a Figma prototype site"
+    lede="Replace the default tab icon with your own mark. A custom favicon is on the Basic, Solo and Pro plans."
+  >
+    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href="/features/custom-favicon" variant="secondary">See the feature</Button>
+    <FaviconMini slot="visual" />
+  </Hero>
+
+  <Answer
+    question="How do I add a favicon to a Figma prototype site?"
+    answer="Publish the prototype with Figmafolio, choose a paid plan (Basic, Solo or Pro), open the site in your dashboard and upload your icon in the favicon setting. Your icon then shows in the browser tab. It changes the tab icon only, not the page title or the prototype."
+    href="/figma-portfolio"
+    linkText="Read about a Figma portfolio"
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">How it works</h2>
+    <Steps
+      items={[
+  {
+    "title": "Open your site",
+    "text": "Find your site in the dashboard and open its settings.",
+    "mini": "site-link"
+  },
+  {
+    "title": "Upload your icon",
+    "text": "Choose the image you want in the browser tab.",
+    "mini": "favicon"
+  },
+  {
+    "title": "Check the tab",
+    "text": "Open your site and look at the browser tab.",
+    "mini": "favicon"
+  }
+]}
+    />
+  </Section>
+
+  <Section tone="surface" width="wide">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">What Basic and above add</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      <Card title="Your own mark">Show your logo or initials in the tab.</Card>
+      <Card title="No Made with Figmafolio label">Basic, Solo and Pro can also remove the label.</Card>
+      <Card title="Pairs with your domain">Solo and Pro add a custom domain, so the address and the tab both look like yours.</Card>
+    </div>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+  </Section>
+
+  <Section tone="surface">
+    <PriceLine footnote={false} />
+    <p class="mt-2 text-sm text-ff-muted">{PRICE_FOOTNOTE} A favicon needs a paid plan. See <a class="text-ff-brand-hover underline" href="/pricing">pricing</a> for each plan.</p>
+    <div class="mt-4"><LastChecked date="2026-12-04" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>

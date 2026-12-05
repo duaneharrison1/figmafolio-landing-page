@@ -1,0 +1,118 @@
+---
+// SEO page: connecting your own domain to a Figma prototype site. Facts: docs/figmafolio/PRODUCT.md (By plan) and the Figmafolio blog posts. No price comparison or ranking claim.
+// Built only from kit parts and tokens (npm run check:style).
+import Layout from "@/layouts/Layout.astro";
+import DomainMini from "@/components/kit/DomainMini.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Card from "@/components/kit/Card.astro";
+import Steps from "@/components/kit/Steps.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import PriceLine from "@/components/kit/PriceLine.astro";
+import Cta from "@/components/kit/Cta.astro";
+import Answer from "@/components/kit/Answer.astro";
+import { APP_SIGNUP_URL, PRICE_FOOTNOTE } from "@/data/plans";
+
+const faq = [
+  {
+    "q": "Which plans have a custom domain?",
+    "a": "Solo and Pro. The 7-day trial and the Basic plan use a figmafolio.com address."
+  },
+  {
+    "q": "Does www work?",
+    "a": "Yes. When you add a domain without www, Figmafolio also sets up www and sends it to your main address. You still add the www record in your domain settings, as the site settings explain."
+  },
+  {
+    "q": "Can I move the domain to another site?",
+    "a": "Yes. Remove the domain from the site in its settings, confirm, then add it to the other site."
+  },
+  {
+    "q": "Does the Connected badge check my DNS?",
+    "a": "No. It shows the domain is attached to Figmafolio. Open your address to see whether it loads."
+  },
+  {
+    "q": "Can I add a password as well?",
+    "a": "Yes. Password protection works on your own domain, and it is on every paid plan."
+  },
+  {
+    "q": "Will a custom domain help me rank on Google?",
+    "a": "Figmafolio makes no promise about rankings. Treat it as a cleaner link to send."
+  }
+];
+---
+
+<Layout
+  title="Custom domain for a Figma prototype"
+  description="Show your Figma prototype at your own domain, like yourname.com, with www included. On the Solo and Pro plans. Free for 7 days to try the rest."
+>
+  <Hero
+    eyebrow="Custom domain for Figma"
+    title="Put your Figma prototype on your own domain"
+    lede="Open your prototype at yourname.com instead of a figmafolio.com address. A custom domain is on the Solo and Pro plans."
+  >
+    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href="/features/custom-domain" variant="secondary">See the feature</Button>
+    <DomainMini slot="visual" />
+  </Hero>
+
+  <Answer
+    question="How do I use my own domain for a Figma prototype?"
+    answer="Publish the prototype with Figmafolio, choose the Solo or Pro plan, then add your domain in the site settings and add the records shown there at your domain provider. Your prototype then opens at your own address, and www works too when you add the plain domain."
+    href="/figma-portfolio-own-domain"
+    linkText="Read about a Figma portfolio on your own domain"
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">How it works</h2>
+    <Steps
+      items={[
+  {
+    "title": "Publish your prototype",
+    "text": "Paste your Figma prototype link into Figmafolio.",
+    "mini": "publish"
+  },
+  {
+    "title": "Choose Solo or Pro",
+    "text": "A custom domain is not on the 7-day trial or the Basic plan.",
+    "mini": "plans"
+  },
+  {
+    "title": "Add your domain",
+    "text": "Add it in the site settings, then add the records shown there at your domain provider, including the www one.",
+    "mini": "domain"
+  },
+  {
+    "title": "Check the badge",
+    "text": "Once the domain is attached, the site settings show a Connected badge. The badge shows it is attached to Figmafolio, not that your records are correct, so open the address to check it.",
+    "mini": "site-link-domain"
+  }
+]}
+    />
+  </Section>
+
+  <Section tone="surface" width="wide">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">What you get</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      <Card title="Your own address">People open yourname.com on a CV, application or client email.</Card>
+      <Card title="www works too">Add the plain domain and Figmafolio also sets up www and sends it to your main address.</Card>
+      <Card title="Switch or remove it yourself">Remove a domain from a site in the settings, then use it on another site. No support request.</Card>
+    </div>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+  </Section>
+
+  <Section tone="surface">
+    <PriceLine footnote={false} />
+    <p class="mt-2 text-sm text-ff-muted">{PRICE_FOOTNOTE} A custom domain is on Solo and Pro. See <a class="text-ff-brand-hover underline" href="/pricing">pricing</a> for each plan.</p>
+    <div class="mt-4"><LastChecked date="2026-12-04" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>
