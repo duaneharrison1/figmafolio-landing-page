@@ -1,0 +1,109 @@
+---
+// SEO page: a password protected Figma site for client work and NDAs. Facts: docs/figmafolio/PRODUCT.md (By plan) and the Figmafolio blog posts. No price comparison or ranking claim.
+// Built only from kit parts and tokens (npm run check:style).
+import Layout from "@/layouts/Layout.astro";
+import PasswordMini from "@/components/kit/PasswordMini.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Card from "@/components/kit/Card.astro";
+import Steps from "@/components/kit/Steps.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import PriceLine from "@/components/kit/PriceLine.astro";
+import Cta from "@/components/kit/Cta.astro";
+import Answer from "@/components/kit/Answer.astro";
+import { APP_SIGNUP_URL, PRICE_FOOTNOTE } from "@/data/plans";
+
+const faq = [
+  {
+    "q": "Does the password protect my Figma file?",
+    "a": "No. It protects your Figmafolio site. Figmafolio needs the Figma prototype to be viewable by anyone with its link, so keep the original Figma link private."
+  },
+  {
+    "q": "Is it safe enough for an NDA project?",
+    "a": "It keeps your Figmafolio site behind a password. Because the Figma link itself must stay viewable by anyone who has it, decide with your client whether that is enough, and do not share the Figma link."
+  },
+  {
+    "q": "Does the 7-day trial include a password?",
+    "a": "No. A password needs the Basic, Solo or Pro plan."
+  },
+  {
+    "q": "Can each client have a different password?",
+    "a": "The password is set for a site. Give each client their own site, up to 3 on Solo and no limit on Pro."
+  },
+  {
+    "q": "Can I use my own domain?",
+    "a": "Yes, on the Solo and Pro plans, and the password works there too."
+  }
+];
+---
+
+<Layout
+  title="Private Figma portfolio for clients"
+  description="Share client work or an NDA project as a Figma prototype site that asks for a password first. On the Basic, Solo and Pro plans."
+>
+  <Hero
+    eyebrow="Private Figma portfolio"
+    title="Share client work or NDA projects privately"
+    lede="Send a link and a password instead of a public portfolio. Visitors enter the password before they see your work."
+  >
+    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href="/features/password-protection" variant="secondary">See the feature</Button>
+    <PasswordMini slot="visual" />
+  </Hero>
+
+  <Answer
+    question="How do I share private client work from Figma?"
+    answer="Publish the prototype with Figmafolio, switch on password protection in the site settings and choose a password of at least 6 characters. Send the link and password to your client. It is on the Basic, Solo and Pro plans. The password protects your Figmafolio site, not the Figma file behind it."
+    href="/password-protected-portfolio"
+    linkText="Read how to make a password protected portfolio"
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">How it works</h2>
+    <Steps
+      items={[
+  {
+    "title": "Publish the prototype",
+    "text": "Paste your Figma prototype link into Figmafolio.",
+    "mini": "publish"
+  },
+  {
+    "title": "Switch on the password",
+    "text": "Open the site settings, turn on password protection and type a password of at least 6 characters.",
+    "mini": "password"
+  },
+  {
+    "title": "Send the link and password",
+    "text": "Visitors see a password prompt before they see your work. To change the password later, type a new one.",
+    "mini": "site-link"
+  }
+]}
+    />
+  </Section>
+
+  <Section tone="surface" width="wide">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Why it suits client work</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      <Card title="One site per client">Solo allows 3 sites and Pro has no limit, so each client can have their own link and password.</Card>
+      <Card title="Your own domain too">Add a custom domain on Solo or Pro. The password works there as well.</Card>
+      <Card title="Changes show on their own">The site embeds the live prototype, so edits in Figma appear without publishing again.</Card>
+    </div>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+  </Section>
+
+  <Section tone="surface">
+    <PriceLine footnote={false} />
+    <p class="mt-2 text-sm text-ff-muted">{PRICE_FOOTNOTE} A password needs a paid plan. See <a class="text-ff-brand-hover underline" href="/pricing">pricing</a> for each plan.</p>
+    <div class="mt-4"><LastChecked date="2026-12-04" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>
