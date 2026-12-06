@@ -38,7 +38,7 @@ Yes, on the Solo and Pro plans: visitors, visits, pageviews, bounce rate, visit 
 See the comparison page. Figma Sites builds real web pages; Figmafolio publishes a prototype as it is.
 
 ## What Figmafolio does not do
-It does not build real web pages, export code, or make a sitemap or RSS feed for your site. It does not promise search rankings. User testing moved to Aero.
+It does not build real web pages, export code, or make a sitemap or RSS feed for your site. It does not promise search rankings. User testing moved to Aero (https://aeroapp.ai/), which is made by the same people.
 
 ## Pages worth reading
 - [Figma prototype to website](https://www.figmafolio.com/figma-prototype-to-website/)
