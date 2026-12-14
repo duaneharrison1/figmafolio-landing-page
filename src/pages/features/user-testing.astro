@@ -1,0 +1,70 @@
+---
+// Facts: Aero's own guide (aeroapp.ai/guides/user-test-a-figma-prototype). Plan counts: Aero PRICING-FACTS.
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import Answer from "@/components/kit/Answer.astro";
+
+const faq = [
+  { q: "Does Figmafolio still record user tests?", a: "No. User testing moved to Aero. Figmafolio puts your Figma prototype online as a site. Aero runs the tests." },
+  { q: "Do testers need an account?", a: "No. They open the test link, allow their microphone and the tab, and start." },
+  { q: "What is recorded?", a: "The tester's browser tab and their voice. Never their camera, and not their mouse pointer." },
+  { q: "Does Aero find testers for me?", a: "No. Bring your own testers: friends, clients, colleagues or classmates." },
+  { q: "How many sessions can I run?", a: "Aero Free has 3 test sessions, Basic 5, Solo 10 and Pro 20. They are a total on your plan, not a monthly allowance." },
+];
+---
+
+<Layout
+  title="User testing for Figma prototypes"
+  description="Figmafolio publishes your Figma prototype. Aero tests it: paste the link, send it to testers, get recordings, transcripts and summaries."
+>
+  <Hero
+    eyebrow="Feature"
+    title="User testing for Figma prototypes"
+    lede="Figmafolio puts your prototype online. User testing now lives in Aero, from the same team. Paste your prototype link, send testers a link, and get back the recording, transcript and summary."
+  >
+    <Button href="https://aeroapp.ai/guides/user-test-a-figma-prototype/">Read the guide</Button>
+    <Button href="https://aeroapp.ai/pricing" variant="secondary">See Aero pricing</Button>
+  </Hero>
+
+  <Answer
+    question="Can I user test a Figma prototype published with Figmafolio?"
+    answer="Yes, with Aero. Start a new test, paste your prototype link, add a few tasks and send the test link. Testers talk through it, and you get the recording, transcript and summary back."
+    href="https://aeroapp.ai/guides/user-test-a-figma-prototype/"
+    linkText="Step by step: user test a Figma prototype"
+  />
+
+  <Section width="wide">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">What you get from a test</h2>
+    <ul class="list-disc pl-6 space-y-2 text-ff-muted">
+      <li>A recording of the tester's browser tab and their voice.</li>
+      <li>A transcript and a summary of each session, with the moments they got stuck.</li>
+      <li>A test link that works without an account.</li>
+    </ul>
+    <p class="mt-4 text-ff-muted">A Figma prototype test also works on a phone, and records the tester's voice only.</p>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">Already have a Figmafolio site?</h2>
+    <p class="text-ff-muted">
+      Sign in to Aero and start a new test. Pick the Figma option and paste your prototype link, or use your site if you have published it in Aero.
+    </p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+  </Section>
+
+  <Section tone="surface">
+    <p class="text-sm text-ff-muted">
+      Related: <a class="text-ff-brand-hover underline" href="/how-it-works">How Figmafolio works</a>,
+      <a class="text-ff-brand-hover underline" href="/share-interactive-figma-prototype-with-clients">Share an interactive prototype with clients</a>,
+      <a class="text-ff-brand-hover underline" href="https://aeroapp.ai/alternatives/maze/">Aero compared with Maze</a>.
+    </p>
+    <div class="mt-4"><LastChecked date="2026-12-14" /></div>
+  </Section>
+</Layout>
