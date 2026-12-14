@@ -1,5 +1,5 @@
 ---
-// SEO comparison page. Figmafolio facts: docs/figmafolio/PRODUCT.md. UXfolio facts: uxfol.io/pricing, read 21 Nov 2026.
+// SEO comparison page. Figmafolio facts: docs/figmafolio/PRODUCT.md. UXfolio facts: uxfol.io/pricing, read 14 Dec 2026.
 // "Not stated" wherever their page is silent (TONE_OF_VOICE.md search page rules 3 to 5).
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/kit/Hero.astro";
@@ -23,7 +23,7 @@ const faq = [
   },
   {
     "q": "Does UXfolio have a free plan?",
-    "a": "UXfolio's pricing page lists a 7-day free trial with no credit card. Live portfolios and publishing are not included in the trial."
+    "a": "Not a free plan. Its pricing page lists a 7-day free trial with no credit card. Live portfolios and publishing are not included in the trial."
   },
   {
     "q": "Does UXfolio support Figma prototypes?",
@@ -37,13 +37,13 @@ const faq = [
 ---
 
 <Layout
-  title="UXfolio alternative"
-  description="Figmafolio vs UXfolio: one puts a Figma prototype online as a shareable site, the other is a portfolio and case study builder. Prices and limits compared."
+  title="UXfolio alternative for a Figma prototype"
+  description="UXfolio is about $9 a month billed yearly. Figmafolio puts your Figma prototype online from $3 a month. Compared side by side."
 >
   <Hero
     eyebrow="UXfolio alternative"
     title="A simpler alternative to UXfolio"
-    lede="UXfolio is a portfolio and case study builder with a 7-day trial and paid plans from $9 a month billed yearly. Figmafolio does one smaller job: it puts the Figma prototype you already have online. Free for 7 days, then from $3 a month."
+    lede="UXfolio is a portfolio and case study builder with a 7-day trial and a paid plan at about $9 a month billed yearly. Figmafolio does one smaller job: it puts the Figma prototype you already have online. Free for 7 days, then from $3 a month."
   >
     <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
     <Button href="/figma-prototype-to-website" variant="secondary">How Figmafolio works</Button>
@@ -61,63 +61,15 @@ const faq = [
       caption="Figmafolio compared with UXfolio"
       columns={["Figmafolio", "UXfolio"]}
       rows={[
-  {
-    "label": "What it is",
-    "cells": [
-      "A live site that publishes your Figma prototype as it is",
-      "A website builder with CMS collections and AI credits"
-    ]
-  },
-  {
-    "label": "Real web pages you can edit",
-    "cells": [
-      "No",
-      "Yes"
-    ]
-  },
-  {
-    "label": "Free plan or trial",
-    "cells": [
-      "7-day free trial on the plan you pick, with every feature in it (15 days if you pay yearly). No free plan after, the site goes offline until you pick one",
-      "A free plan on a UXfolio domain, described as ideal for non-commercial use"
-    ]
-  },
-  {
-    "label": "Price",
-    "cells": [
-      "Free for 7 days, then from $3 a month",
-      "Free, then $10 or $30 a month, or custom"
-    ]
-  },
-  {
-    "label": "Custom domain",
-    "cells": [
-      "Solo and Pro plans",
-      "Paid plans"
-    ]
-  },
-  {
-    "label": "Analytics",
-    "cells": [
-      "Solo and Pro plans",
-      "30 days of history on Basic, 90 days on Pro"
-    ]
-  },
-  {
-    "label": "Password protection",
-    "cells": [
-      "Every paid plan",
-      null
-    ]
-  },
-  {
-    "label": "Figma import",
-    "cells": [
-      "Takes a Figma prototype link",
-      null
-    ]
-  }
-]}
+        { label: "What it is", cells: ["A live site that publishes your Figma prototype as it is", "A portfolio and case study builder"] },
+        { label: "Real web pages you can edit", cells: ["No", "Yes"] },
+        { label: "Free plan or trial", cells: ["7-day free trial on the plan you pick, with every feature in it (15 days if you pay yearly). No free plan after, the site goes offline until you pick one", "A 7-day trial with no card. Live portfolios and publishing are not included in the trial"] },
+        { label: "Price", cells: ["Free for 7 days, then from $3 a month", "$108 a year (about $9 a month). Its FAQ lists $15 a month"] },
+        { label: "Custom domain", cells: ["Solo and Pro plans", "Domain support on the paid plan"] },
+        { label: "Analytics", cells: ["Solo and Pro plans", "Google Analytics 4 on the paid plan"] },
+        { label: "Password protection", cells: ["Every paid plan", "Included on the paid plan"] },
+        { label: "Figma import", cells: ["Takes a Figma prototype link", "Lists interactive prototype embedding. Figma is not stated"] },
+      ]}
       sources={sources}
     />
     <p class="mt-4 text-sm text-ff-muted">Prices and plans change. Check UXfolio's own pricing page for today's terms.</p>
@@ -140,7 +92,7 @@ const faq = [
     <PriceLine footnote={false} />
     <p class="mt-2 text-sm text-ff-muted">{PRICE_FOOTNOTE} See <a class="text-ff-brand-hover underline" href="/pricing">pricing</a> for each plan.</p>
     <p class="mt-2 text-sm text-ff-muted">Related: <a class="text-ff-brand-hover underline" href="/figma-sites-alternative">Figma Sites alternative</a>, <a class="text-ff-brand-hover underline" href="/is-figmafolio-free">Is Figmafolio free?</a></p>
-    <div class="mt-4"><LastChecked date="2026-11-21" /></div>
+    <div class="mt-4"><LastChecked date="2026-12-14" /></div>
   </Section>
 
   <Section width="wide">
