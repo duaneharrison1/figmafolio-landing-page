@@ -15,4 +15,4 @@ Password protection is part of the Basic plan, but the settings screen still sho
 
 That is fixed. Basic, Solo and Pro can all use it. The free trial still cannot.
 
-See [password protection](/features/password-protection).
+See [password protection](/password-protected-portfolio).

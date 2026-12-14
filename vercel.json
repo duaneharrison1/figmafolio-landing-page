@@ -31,6 +31,11 @@
       "permanent": true
     },
     {
+      "source": "/features/password-protection",
+      "destination": "/password-protected-portfolio",
+      "permanent": true
+    },
+    {
       "source": "/features/link-check",
       "destination": "/share-figma-prototype-anyone-can-open",
       "permanent": true

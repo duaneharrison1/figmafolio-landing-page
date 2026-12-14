@@ -29,4 +29,4 @@ Password protection is on Basic, Solo and Pro. In May 2026 I fixed a bug where i
 
 The password protects your Figmafolio site, not the Figma prototype behind it. Keep the original Figma link private.
 
-Read more on the [password protection feature page](/features/password-protection).
+Read more on the [password protection feature page](/password-protected-portfolio).
