@@ -16,11 +16,16 @@ import { APP_SIGNUP_URL, PRICE_FOOTNOTE } from "@/data/plans";
 
 const sources = [
   { label: "Figma Sites (figma.com)", url: "https://www.figma.com/sites/" },
+  { label: "Figma Sites beta coming to a close (Figma Help Center)", url: "https://help.figma.com/hc/en-us/articles/45691199003799-Figma-Sites-beta-coming-to-a-close" },
   { label: "Figma pricing FAQs", url: "https://www.figma.com/pricing-faq/" },
   { label: "What Figma features are in beta? (Figma Help Center)", url: "https://help.figma.com/hc/en-us/articles/4406787442711-What-Figma-features-are-in-beta" },
 ];
 
 const faq = [
+  {
+    q: "Is Figma Sites shutting down?",
+    a: "Yes. Figma says Sites is no longer available from 1 February 2027, and sites that have not moved to Figma Make go offline.",
+  },
   {
     q: "What is the difference between Figmafolio and Figma Sites?",
     a: "Figma Sites is a tool for designing and building responsive websites in Figma. Figmafolio puts a Figma prototype you already made online, with a link you can share.",
@@ -41,24 +46,30 @@ const faq = [
 ---
 
 <Layout
-  title="Figma Sites alternative"
-  description="Figmafolio vs Figma Sites: one puts a Figma prototype online as a shareable site, the other builds real web pages. See where each is the better choice."
+  title="Figma Sites alternatives"
+  description="Figma Sites closes on 1 February 2027. Your options: move to Figma Make, use another site builder, or put a Figma prototype online with Figmafolio."
 >
   <Hero
-    eyebrow="Figma Sites alternative"
-    title="A simpler alternative to Figma Sites"
-    lede="Figma Sites builds real, responsive web pages. Figmafolio does one smaller job: it puts the Figma prototype you already have online, with a link to share. Free for 7 days, then from $3 a month."
+    eyebrow="Figma Sites alternatives"
+    title="Figma Sites alternatives"
+    lede="Figma Sites closes on 1 February 2027. Here are your options, and where Figmafolio fits. It does one smaller job than a site builder: it puts a Figma prototype online with a link to share."
   >
     <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
-    <Button href="/figma-prototype-to-website" variant="secondary">How Figmafolio works</Button>
+    <Button href="/is-figma-sites-shutting-down" variant="secondary">Is Figma Sites shutting down?</Button>
   </Hero>
 
   <Answer
-    question="Is Figmafolio an alternative to Figma Sites?"
-    answer="For one job. Figma Sites builds real, responsive web pages. Figmafolio puts the Figma prototype you already have online as a shareable site, as you built it, and does not build pages. Free for 7 days, then from $3 a month."
+    question="What are the alternatives to Figma Sites?"
+    answer="Figma Sites closes on 1 February 2027. Figma's own route is its free move to Figma Make. Other routes are a different site builder, or, for a prototype that you only need online, Figmafolio. For one job. Figma Sites builds real, responsive web pages. Figmafolio puts the Figma prototype you already have online as a shareable site, as you built it, and does not build pages. Free for 7 days, then from $3 a month."
   />
 
   <Section width="wide">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">Your options now that Sites is closing</h2>
+    <ul class="mb-8 list-disc pl-5 space-y-2 text-ff-ink">
+      <li><strong>Move to Figma Make.</strong> Free, one click, and Make rebuilds your pages and CMS content with AI. Review every page before you publish. See <a class="text-ff-brand-hover underline" href="/is-figma-sites-shutting-down">what happens on 1 February</a>.</li>
+      <li><strong>Use another site builder.</strong> Rebuild the site somewhere else and point your domain there before 1 February. Our <a class="text-ff-brand-hover underline" href="/framer-alternative">Framer comparison</a> covers one of them.</li>
+      <li><strong>Put the prototype online with Figmafolio.</strong> If what you published was a prototype or portfolio rather than a multi-page website.</li>
+    </ul>
     <h2 class="text-2xl font-semibold text-ff-ink mb-6">Figmafolio and Figma Sites side by side</h2>
     <ComparisonTable
       highlight={0}
@@ -75,7 +86,7 @@ const faq = [
       ]}
       sources={sources}
     />
-    <p class="mt-4 text-sm text-ff-muted">Figma's pages describe Sites as in open beta, and plans can change. Check Figma's own pages for today's terms.</p>
+    <p class="mt-4 text-sm text-ff-muted">Figma says the Sites beta ends on 1 February 2027. Plans can change, so check Figma's own pages for today's terms.</p>
   </Section>
 
   <Section tone="surface" width="wide">
@@ -99,7 +110,7 @@ const faq = [
     <PriceLine footnote={false} />
     <p class="mt-2 text-sm text-ff-muted">{PRICE_FOOTNOTE} See <a class="text-ff-brand-hover underline" href="/pricing">pricing</a> for each plan.</p>
     <p class="mt-2 text-sm text-ff-muted">Related: <a class="text-ff-brand-hover underline" href="/is-figmafolio-free">Is Figmafolio free?</a></p>
-    <div class="mt-4"><LastChecked date="2026-11-21" /></div>
+    <div class="mt-4"><LastChecked date="2026-12-18" /></div>
   </Section>
 
   <Section width="wide">
