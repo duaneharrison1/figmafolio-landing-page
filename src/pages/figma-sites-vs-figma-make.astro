@@ -1,0 +1,75 @@
+---
+// SEO page. Facts: Figma Help Center articles read 18 Dec 2026.
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Answer from "@/components/kit/Answer.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import Cta from "@/components/kit/Cta.astro";
+import { APP_SIGNUP_URL } from "@/data/plans";
+
+const faq = [
+  { q: "Is Figma Make replacing Figma Sites?", a: "Yes for website creation. Figma says Sites is no longer available from 1 February 2027 and that it is bringing website creation to Figma Make." },
+  { q: "Is Figma Make free?", a: "Moving a Sites file to Make is free and uses no credits. Make prompts use AI credits, and editing CMS content is free. Hosting for Make sites is free for now." },
+  { q: "Can I still design a site on a canvas?", a: "Not in Sites after it closes. You can copy frames from a Sites file into a Figma Design file before 1 February, though some interactions may not carry over." },
+  { q: "What is Payload?", a: "Payload is the open-source CMS that powers content on websites in Make. Figma's migration creates an admin panel where you manage it." }
+];
+---
+
+<Layout
+  title="Figma Sites vs Figma Make"
+  description="Figma Sites closes on 1 February 2027. How Figma Sites and Figma Make differ, what it costs to move, and when a Figma prototype site is enough."
+>
+  <Hero
+    eyebrow="Figma Sites vs Figma Make"
+    title="Figma Sites vs Figma Make"
+    lede="Sites ends on 1 February 2027 and Make is where Figma is taking website creation. Here is how they differ."
+  >
+    <Button href="/figma-sites-alternative">Figma Sites alternatives</Button>
+    <Button href={APP_SIGNUP_URL} variant="secondary">Start the 7-day trial</Button>
+  </Hero>
+
+  <Answer
+    question="What is the difference between Figma Sites and Figma Make?"
+    answer="Figma Sites builds websites on a design canvas and closes on 1 February 2027. Figma Make builds them by prompting, with a Payload CMS and code you can keep extending. Moving a Sites file to Make is free."
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">The difference in one table</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-ff-ink">
+        <thead><tr><th class="py-2 pr-4">&nbsp;</th><th class="py-2 pr-4">Figma Sites</th><th class="py-2">Figma Make</th></tr></thead>
+        <tbody class="align-top">
+          <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">Status</td><td class="py-2 pr-4">Ends 1 February 2027. No new sites.</td><td class="py-2">Where Figma is moving website creation.</td></tr>
+          <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">How you build</td><td class="py-2 pr-4">On a design canvas, in Figma.</td><td class="py-2">By prompting, with your design system components.</td></tr>
+          <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">Content</td><td class="py-2 pr-4">Sites CMS.</td><td class="py-2">Payload, an open-source CMS with an admin panel.</td></tr>
+          <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">Code</td><td class="py-2 pr-4">Figma's page says you can edit code.</td><td class="py-2">Built on open-source software that you can keep extending.</td></tr>
+          <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">Cost</td><td class="py-2 pr-4">Not stated on the closing pages.</td><td class="py-2">Moving is free. Prompts use AI credits. Hosting is free for now, and Figma will announce pricing first.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-sm text-ff-muted">Make rebuilds your site with AI, so it may not match the original. Figma tells you to review every page before publishing.</p>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">Which should you use?</h2>
+    <p class="text-ff-ink">If you have a Sites website, Make is Figma's own route, and the move is free. If what you made was really a Figma prototype, such as a portfolio or case study, you may not need a site builder at all. <a class="text-ff-brand-hover underline" href="/">Figmafolio</a> puts the prototype online as it is, free for 7 days and then from $3 a month. See <a class="text-ff-brand-hover underline" href="/is-figma-sites-shutting-down">what happens on 1 February</a>.</p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+    <h3 class="mt-8 text-lg font-semibold text-ff-ink">Sources</h3>
+    <ul class="mt-2 space-y-1 text-sm">
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45691199003799-Figma-Sites-beta-coming-to-a-close">Figma Sites beta coming to a close (Figma Help Center)</a></li>
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45703522523287-Migrate-Figma-Sites-files-to-Figma-Make">Migrate Figma Sites files to Figma Make (Figma Help Center)</a></li>
+    </ul>
+    <div class="mt-4"><LastChecked date="2026-12-18" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>
