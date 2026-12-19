@@ -1,0 +1,95 @@
+---
+// SEO page: shutdown question. Facts: Figma Help Center articles read 18 Dec 2026.
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Answer from "@/components/kit/Answer.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import Cta from "@/components/kit/Cta.astro";
+import { APP_SIGNUP_URL } from "@/data/plans";
+
+const faq = [
+  {
+    q: "When does Figma Sites close?",
+    a: "On 1 February 2027. After that date, Sites files that have not been moved go offline and you can no longer open them.",
+  },
+  {
+    q: "Can I still create a new site in Figma Sites?",
+    a: "No. Figma says new websites can no longer be created in Sites. New sites start in Figma Make.",
+  },
+  {
+    q: "Does moving to Figma Make cost anything?",
+    a: "The move itself is free and uses no credits. Prompts you send in Make afterwards use AI credits, and editing CMS content in the admin panel is free. Figma says hosting for Make sites is free for now and that it will announce pricing before that changes.",
+  },
+  {
+    q: "Is my site moved automatically?",
+    a: "No. You press Move to Make on each Sites file. Your custom domain or figma.site address is not moved with it. You transfer it separately, after you have reviewed and published the Make site.",
+  },
+  {
+    q: "Will the Make site look exactly like my Sites site?",
+    a: "Not always. Make rebuilds the site with AI, so Figma tells you to check every page before you publish. Forms, interactions, animations and scroll effects are things to check, and Figma does not promise they carry over.",
+  },
+  {
+    q: "Can I keep a design copy of my site?",
+    a: "Before 1 February 2027 you can copy frames or components from the Sites file and paste them into a Figma Design file. Some interactions and Sites features may not come with them.",
+  },
+  {
+    q: "Does Figmafolio replace Figma Sites?",
+    a: "Only for one job. Figmafolio puts a Figma prototype online as a shareable site. It does not build web pages or run a CMS. If your site is a real multi-page website, move it to Make or to another site builder.",
+  },
+];
+---
+
+<Layout
+  title="Is Figma Sites shutting down?"
+  description="Yes. Figma Sites closes on 1 February 2027 and sites that are not moved to Figma Make go offline. What happens, what it costs, and your options."
+>
+  <Hero
+    eyebrow="Figma Sites"
+    title="Is Figma Sites shutting down?"
+    lede="Yes. Figma says the Sites beta ends on 1 February 2027. Sites files that have not been moved to Figma Make go offline that day."
+  >
+    <Button href="/figma-sites-alternative">Figma Sites alternatives</Button>
+    <Button href={APP_SIGNUP_URL} variant="secondary">Start the 7-day trial</Button>
+  </Hero>
+
+  <Answer
+    question="Is Figma Sites shutting down?"
+    answer="Yes. Figma Sites will no longer be available from 1 February 2027. Figma offers a free tool that moves a Sites file to Figma Make, which rebuilds the site. Files that are not moved go offline on that date. Do it before then."
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">What to do before 1 February</h2>
+    <ol class="list-decimal pl-5 space-y-3 text-ff-ink">
+      <li><strong>Pick a route.</strong> Move to Figma Make, rebuild the site in another builder, or, if it is really a prototype, put it online with Figmafolio.</li>
+      <li><strong>If you use Make:</strong> open the Sites file and press Move to Make. Make takes about 3 to 15 minutes to rebuild the site. Then review every page and publish it.</li>
+      <li><strong>Move your address last.</strong> Once the Make site is live, use Transfer domain in the original Sites file. Figma says this is permanent and unpublishes the old site.</li>
+      <li><strong>If you host elsewhere:</strong> point your custom domain to the new site before 1 February to avoid downtime.</li>
+      <li><strong>Keep a design copy.</strong> Paste your frames into a Figma Design file before the date.</li>
+    </ol>
+    <p class="mt-4 text-ff-muted">Figma has noted a known issue for large sites with many images or videos, with a fix in progress. Your site stays live on Sites in the meantime.</p>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">Where Figmafolio fits</h2>
+    <p class="text-ff-ink">Figmafolio is not a site builder, so it is not a drop-in replacement for a Sites website. It fits when what you published was really a Figma prototype, such as a portfolio or a case study, and you just need it online with a link, a password if you want one, and your own domain on the Solo and Pro plans. Free for 7 days, then from $3 a month.</p>
+    <p class="mt-3 text-ff-ink">See <a class="text-ff-brand-hover underline" href="/figma-sites-alternative">Figma Sites alternatives</a> for how the options compare.</p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+    <h3 class="mt-8 text-lg font-semibold text-ff-ink">Sources</h3>
+    <ul class="mt-2 space-y-1 text-sm">
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45691199003799-Figma-Sites-beta-coming-to-a-close">Figma Sites beta coming to a close (Figma Help Center)</a></li>
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45703522523287-Migrate-Figma-Sites-files-to-Figma-Make">Migrate Figma Sites files to Figma Make (Figma Help Center)</a></li>
+    </ul>
+    <div class="mt-4"><LastChecked date="2026-12-18" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>
