@@ -1,0 +1,69 @@
+---
+// SEO page. Facts: Figma Help Center articles read 18 Dec 2026.
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Answer from "@/components/kit/Answer.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import Cta from "@/components/kit/Cta.astro";
+import { APP_SIGNUP_URL } from "@/data/plans";
+
+const faq = [
+  { q: "Can I download my Figma Sites site as code?", a: "Figma's closing pages do not describe a code export from Sites." },
+  { q: "Does Move to Make delete the original?", a: "The original site stays live until you transfer the domain. Transferring is permanent and unpublishes it." },
+  { q: "Is the design copy exact?", a: "Not always. Some interactions and Sites features may not carry over to a Design file." },
+  { q: "When is the last day?", a: "1 February 2027." }
+];
+---
+
+<Layout
+  title="Back up a Figma Sites site"
+  description="Figma Sites closes on 1 February 2027. What to save before then: a design copy of your frames, your content, and your domain details. Steps from Figma."
+>
+  <Hero
+    eyebrow="Figma Sites"
+    title="Back up a Figma Sites site"
+    lede="Before Figma Sites closes on 1 February 2027, save what you can. Here is what Figma's own pages say you can keep."
+  >
+    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
+  </Hero>
+
+  <Answer
+    question="How do I back up a Figma Sites site?"
+    answer="Copy your frames or components from the Sites file into a Figma Design file before 1 February 2027. Move the site to Figma Make if you want it to stay live. Figma's closing pages do not describe a way to export the site as code, so save your own text, images and domain settings too."
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">What to save</h2>
+    <ol class="list-decimal pl-5 space-y-3 text-ff-ink">
+      <li><strong>A design copy.</strong> Copy frames or components from the Sites file and paste them into a Figma Design file. Some interactions and Sites features may not come with them.</li>
+      <li><strong>A live copy.</strong> Press Move to Make on the Sites file. Make rebuilds the site, and content moves into a Payload CMS with an admin panel.</li>
+      <li><strong>Your own copies.</strong> Keep original images, text and any code you wrote. Figma's pages describe no export of the site itself.</li>
+      <li><strong>Your domain details.</strong> Note which domain or figma.site address you use, and where it points.</li>
+    </ol>
+    <p class="mt-4 text-ff-muted">Figma has noted a known issue for large sites with many images or videos, with a fix in progress.</p>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">If it was a prototype</h2>
+    <p class="text-ff-ink">If you only want a link that works after the closure, publish the Figma prototype with <a class="text-ff-brand-hover underline" href="/">Figmafolio</a>. It runs on its own, so nothing on 1 February affects it. See also <a class="text-ff-brand-hover underline" href="/is-figma-sites-shutting-down">Is Figma Sites shutting down?</a>.</p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+    <h3 class="mt-8 text-lg font-semibold text-ff-ink">Sources</h3>
+    <ul class="mt-2 space-y-1 text-sm">
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45691199003799-Figma-Sites-beta-coming-to-a-close">Figma Sites beta coming to a close (Figma Help Center)</a></li>
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45703522523287-Migrate-Figma-Sites-files-to-Figma-Make">Migrate Figma Sites files to Figma Make (Figma Help Center)</a></li>
+    </ul>
+    <div class="mt-4"><LastChecked date="2026-12-21" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>
