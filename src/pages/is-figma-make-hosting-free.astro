@@ -1,0 +1,69 @@
+---
+// SEO page. Facts: Figma Help Center articles read 18 Dec 2026.
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Answer from "@/components/kit/Answer.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import Cta from "@/components/kit/Cta.astro";
+import { APP_SIGNUP_URL } from "@/data/plans";
+
+const faq = [
+  { q: "Will Figma Make hosting stay free?", a: "Figma says it is free for now and that it will announce pricing before that changes." },
+  { q: "Do I need a paid Figma plan for Make?", a: "Figma's closing pages do not say. Check Figma's pricing page." },
+  { q: "What uses AI credits?", a: "Prompts you send in Make. Moving a Sites file does not." },
+  { q: "Can I use my own domain on Make?", a: "Yes, you transfer it from the Sites file after you publish the Make site." }
+];
+---
+
+<Layout
+  title="Is Figma Make hosting free?"
+  description="Moving a Figma Sites site to Figma Make is free and hosting is free for now. What uses AI credits, and what to check before you rely on it."
+>
+  <Hero
+    eyebrow="Figma Sites"
+    title="Is Figma Make hosting free?"
+    lede="Figma says hosting for Make sites is free for now. Pricing is not final, so here is what is known."
+  >
+    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
+  </Hero>
+
+  <Answer
+    question="Is Figma Make hosting free?"
+    answer="For now, yes. Figma says hosting for Figma Make sites is free and that it will announce pricing before that changes. Moving a Sites file to Make is free and uses no credits. Prompts you send in Make use AI credits, and editing CMS content in the admin panel is free."
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">What is free and what is not</h2>
+    <ul class="list-disc pl-5 space-y-2 text-ff-ink">
+      <li><strong>Moving a Sites file:</strong> free, no credits.</li>
+      <li><strong>Hosting a Make site:</strong> free for now. Figma will announce pricing before that changes.</li>
+      <li><strong>Editing content:</strong> free in the CMS admin panel.</li>
+      <li><strong>Prompting changes in Make:</strong> uses AI credits.</li>
+    </ul>
+    <p class="mt-4 text-ff-muted">The terms can change, so read Figma's own pages before you depend on them.</p>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">A fixed price instead</h2>
+    <p class="text-ff-ink">If your site is a Figma prototype, <a class="text-ff-brand-hover underline" href="/">Figmafolio</a> has a fixed price: free for 7 days, then from $3 a month, with no credits to run out. It does not build pages or run a CMS. See <a class="text-ff-brand-hover underline" href="/figma-sites-vs-figma-make">Figma Sites vs Figma Make</a> for the full difference.</p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+    <h3 class="mt-8 text-lg font-semibold text-ff-ink">Sources</h3>
+    <ul class="mt-2 space-y-1 text-sm">
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45691199003799-Figma-Sites-beta-coming-to-a-close">Figma Sites beta coming to a close (Figma Help Center)</a></li>
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45703522523287-Migrate-Figma-Sites-files-to-Figma-Make">Migrate Figma Sites files to Figma Make (Figma Help Center)</a></li>
+    </ul>
+    <div class="mt-4"><LastChecked date="2026-12-21" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>

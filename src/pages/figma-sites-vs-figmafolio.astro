@@ -1,0 +1,74 @@
+---
+// SEO page. Facts: Figma Help Center articles read 18 Dec 2026.
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Answer from "@/components/kit/Answer.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import Cta from "@/components/kit/Cta.astro";
+import { APP_SIGNUP_URL } from "@/data/plans";
+
+const faq = [
+  { q: "Is Figmafolio a Figma Sites replacement?", a: "For one job: putting a Figma prototype online as a site. It does not build web pages or run a CMS." },
+  { q: "Which was first, Figmafolio or Figma Sites?", a: "Figmafolio was live before Figma Sites launched." },
+  { q: "Will Figmafolio close like Figma Sites?", a: "Figmafolio is a separate product and is not affected by Figma closing Sites." },
+  { q: "Can I use my own domain?", a: "Yes, on the Solo and Pro plans. Free for 7 days to try the rest, then from $3 a month." }
+];
+---
+
+<Layout
+  title="Figma Sites vs Figmafolio"
+  description="Figma Sites closes on 1 February 2027. How it compares with Figmafolio, which publishes a Figma prototype as a live site, and which suits a portfolio."
+>
+  <Hero
+    eyebrow="Figma Sites"
+    title="Figma Sites vs Figmafolio"
+    lede="Figma Sites closes on 1 February 2027. Figmafolio was already live before Sites launched and is still here. They do different jobs."
+  >
+    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
+  </Hero>
+
+  <Answer
+    question="What is the difference between Figma Sites and Figmafolio?"
+    answer="Figma Sites builds web pages from a design and closes on 1 February 2027. Figmafolio publishes the Figma prototype you already made as a live site, with its own interactions, a password if you want one, and your own domain. For a portfolio or case study that is a prototype, Figmafolio is the simpler route. For a CMS and editable pages, use a site builder."
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">Side by side</h2>
+    <div class="overflow-x-auto"><table class="w-full text-left text-ff-ink">
+      <thead><tr><th class="py-2 pr-4">&nbsp;</th><th class="py-2 pr-4">Figmafolio</th><th class="py-2">Figma Sites</th></tr></thead>
+      <tbody class="align-top">
+        <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">Status</td><td class="py-2 pr-4">Live, and live before Sites launched</td><td class="py-2">Ends 1 February 2027</td></tr>
+        <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">What it publishes</td><td class="py-2 pr-4">Your Figma prototype, as you built it</td><td class="py-2">A website built in Sites</td></tr>
+        <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">Interactions and animations</td><td class="py-2 pr-4">The ones in your prototype</td><td class="py-2">Those you build in Sites</td></tr>
+        <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">Password</td><td class="py-2 pr-4">Every paid plan</td><td class="py-2">Not stated on Figma's closing pages</td></tr>
+        <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">Custom domain</td><td class="py-2 pr-4">Solo and Pro plans</td><td class="py-2">Moved separately, after the Make site is live</td></tr>
+        <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">Updates</td><td class="py-2 pr-4">Edit in Figma, and the live site follows</td><td class="py-2">Publish again from Sites</td></tr>
+        <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">CMS and editable code</td><td class="py-2 pr-4">No</td><td class="py-2">Yes, until it closes</td></tr>
+        <tr class="border-t border-ff-border"><td class="py-2 pr-4 font-medium">Price</td><td class="py-2 pr-4">Free for 7 days, then from $3 a month</td><td class="py-2">Not stated on the closing pages</td></tr>
+      </tbody></table></div>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">Which one for a portfolio?</h2>
+    <p class="text-ff-ink">If your portfolio is a Figma prototype, publishing the prototype itself keeps your design exactly as you made it and takes a few minutes. Sites asked you to rebuild the design as a website, and it is closing, so anything you put there now has to move again. If you need blog posts, a CMS or real web pages, use a site builder. See <a class="text-ff-brand-hover underline" href="/figma-sites-alternative">Figma Sites alternatives</a> and <a class="text-ff-brand-hover underline" href="/is-figma-sites-shutting-down">what happens on 1 February</a>.</p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+    <h3 class="mt-8 text-lg font-semibold text-ff-ink">Sources</h3>
+    <ul class="mt-2 space-y-1 text-sm">
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45691199003799-Figma-Sites-beta-coming-to-a-close">Figma Sites beta coming to a close (Figma Help Center)</a></li>
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45703522523287-Migrate-Figma-Sites-files-to-Figma-Make">Migrate Figma Sites files to Figma Make (Figma Help Center)</a></li>
+    </ul>
+    <div class="mt-4"><LastChecked date="2026-12-21" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>
