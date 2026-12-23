@@ -1,0 +1,80 @@
+---
+// SEO page. Facts: Figma Help Center articles read 23 Dec 2026.
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Answer from "@/components/kit/Answer.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import Cta from "@/components/kit/Cta.astro";
+import { APP_SIGNUP_URL } from "@/data/plans";
+
+const faq = [
+  {
+    "q": "Is the site deleted on 1 February?",
+    "a": "Figma says unmoved sites are taken offline and the files can no longer be opened. It says you can still move them to Make afterwards."
+  },
+  {
+    "q": "Can I copy frames after the date?",
+    "a": "No. Do it before 1 February 2027."
+  },
+  {
+    "q": "Does a later move still cost nothing?",
+    "a": "Figma says moving to Make is free. It does not say that changes after the date."
+  }
+];
+---
+
+<Layout
+  title="Missed the Figma Sites deadline?"
+  description="After 1 February 2027 unmoved Figma Sites files go offline, but Figma says you can still move them to Make. What you can and cannot get back."
+>
+  <Hero
+    eyebrow="Figma Sites"
+    title="What if I miss the Figma Sites deadline?"
+    lede="Your site goes offline on 1 February 2027, but Figma says you can still move it to Make afterwards. Copying the design out has to happen before."
+  >
+    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
+  </Hero>
+
+  <Answer
+    question="Can I get my Figma Sites site back after 1 February 2027?"
+    answer="Partly. Figma says unmoved Sites files go offline that day and can no longer be opened. You can still move a site to Figma Make later, and it stays offline until you move and publish it. Copying frames into a Figma Design file has to be done before the date."
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">Before 1 February: ten minutes of insurance</h2>
+    <ol class="list-decimal pl-5 space-y-3 text-ff-ink">
+      <li>Copy your frames from the Sites file into a Figma Design file.</li>
+      <li>Save your text and images somewhere you control. <a class="text-ff-brand-hover underline" href="/back-up-a-figma-sites-site">How to back up a Sites site</a>.</li>
+      <li>Write down your address and where your domain is managed.</li>
+    </ol>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">After 1 February</h2>
+    <p class="text-ff-ink">Move the site to Make, review it and publish it. If you use your own domain and would rather host elsewhere, point it at the new host.</p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">If you kept the design and want it online quickly</h2>
+    <p class="text-ff-ink">A prototype built from your frames can go online with <a class="text-ff-brand-hover underline" href="/">Figmafolio</a>: set up the prototype links, paste the share link and publish. It shows the design; it is not a multi-page website. Free for 7 days, then from $3 a month.</p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+    <h3 class="mt-8 text-lg font-semibold text-ff-ink">Sources</h3>
+    <ul class="mt-2 space-y-1 text-sm">
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45691199003799-Figma-Sites-beta-coming-to-a-close">Figma Sites beta coming to a close (Figma Help Center)</a></li>
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45703522523287-Migrate-Figma-Sites-files-to-Figma-Make">Migrate Figma Sites files to Figma Make (Figma Help Center)</a></li>
+    </ul>
+    <div class="mt-4"><LastChecked date="2026-12-23" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>

@@ -61,7 +61,7 @@ tags: ["figmafolio", "figma sites", "portfolio", "comparison"]
       </thead>
       <tbody class="text-lg">
         <tr>
-          <td class="py-6 px-8 text-gray-700 align-middle bg-white">Free Plan <br/><span class="text-xs text-gray-400">Try before you commit</span></td>
+          <td class="py-6 px-8 text-gray-700 align-middle bg-white">Free trial <br/><span class="text-xs text-gray-400">Try before you commit</span></td>
           <td class="py-6 px-8 text-center text-gray-500 align-middle bg-white">Not Available<br/><span class="text-xs text-gray-400">(Requires paid plan)</span></td>
           <td class="py-6 px-8 text-center text-[#4d9f70] font-semibold align-middle bg-[#f6fef9] border-r-4 border-l-4 border-[#4d9f70]">✔️ Yes<br/><span class="text-xs text-gray-400">7 days live</span></td>
         </tr>
