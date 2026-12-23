@@ -1,0 +1,80 @@
+---
+// SEO page. Facts: Figma Help Center articles read 23 Dec 2026.
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Answer from "@/components/kit/Answer.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import Cta from "@/components/kit/Cta.astro";
+import { APP_SIGNUP_URL } from "@/data/plans";
+
+const faq = [
+  {
+    "q": "Can Figmafolio take over my figma.site address?",
+    "a": "No. A figma.site address can only be transferred to a Figma Make site. Figmafolio gives you a new link, or your own domain on the Solo and Pro plans."
+  },
+  {
+    "q": "Can I reverse the transfer?",
+    "a": "No. Figma says the transfer is permanent and unpublishes the original site."
+  },
+  {
+    "q": "It says the domain has already been claimed. What now?",
+    "a": "Figma says to contact its support with links to both files and the address you want to keep."
+  }
+];
+---
+
+<Layout
+  title="What happens to my figma.site link?"
+  description="A figma.site link does not move on its own when Figma Sites closes. Transfer it to your Figma Make site, or send people to a new address."
+>
+  <Hero
+    eyebrow="Figma Sites"
+    title="What happens to my figma.site link?"
+    lede="It does not move on its own. You transfer it to a Figma Make site, or you give people a new address before 1 February 2027."
+  >
+    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
+  </Hero>
+
+  <Answer
+    question="Does my figma.site link keep working after Figma Sites closes?"
+    answer="Only if you act. Figma says Sites files that have not moved to Figma Make go offline on 1 February 2027. Publishing a Make site does not move the address by itself. You choose Transfer domain from Sites, which works for figma.site addresses and custom domains and cannot be undone."
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">Keep the address: move to Figma Make</h2>
+    <ol class="list-decimal pl-5 space-y-3 text-ff-ink">
+      <li>Open the Sites file, press Move to Make and let Make rebuild it.</li>
+      <li>Check every page, then publish.</li>
+      <li>Under the address, choose Transfer domain from Sites. This unpublishes the old site, so do it last. <a class="text-ff-brand-hover underline" href="/transfer-figma-sites-domain">Steps for moving the address</a>.</li>
+    </ol>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">Leave Figma: use a new address</h2>
+    <p class="text-ff-ink">Figma's advice for leaving is about custom domains: point yours at the new host before 1 February. A figma.site address belongs to Figma, so if you host somewhere else, plan on a new link and update it on your CV, LinkedIn and email signature.</p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">If your site was really a portfolio prototype</h2>
+    <p class="text-ff-ink">You can publish the Figma prototype with <a class="text-ff-brand-hover underline" href="/">Figmafolio</a> and get a new link, as you built it. On the Solo and Pro plans you can use <a class="text-ff-brand-hover underline" href="/figma-custom-domain">your own domain</a>, so the address does not depend on a tool again. Free for 7 days, then from $3 a month.</p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+    <h3 class="mt-8 text-lg font-semibold text-ff-ink">Sources</h3>
+    <ul class="mt-2 space-y-1 text-sm">
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45691199003799-Figma-Sites-beta-coming-to-a-close">Figma Sites beta coming to a close (Figma Help Center)</a></li>
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45703522523287-Migrate-Figma-Sites-files-to-Figma-Make">Migrate Figma Sites files to Figma Make (Figma Help Center)</a></li>
+    </ul>
+    <div class="mt-4"><LastChecked date="2026-12-23" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>

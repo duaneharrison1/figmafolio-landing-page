@@ -1,0 +1,82 @@
+---
+// SEO page. Facts: Figma Help Center articles read 23 Dec 2026.
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/kit/Hero.astro";
+import Answer from "@/components/kit/Answer.astro";
+import Section from "@/components/kit/Section.astro";
+import Button from "@/components/kit/Button.astro";
+import Faq from "@/components/kit/Faq.astro";
+import LastChecked from "@/components/kit/LastChecked.astro";
+import Cta from "@/components/kit/Cta.astro";
+import { APP_SIGNUP_URL } from "@/data/plans";
+
+const faq = [
+  {
+    "q": "Does checking cost credits?",
+    "a": "No. Figma says the move uses no credits. Prompts you send afterwards do."
+  },
+  {
+    "q": "Do SEO settings, redirects and analytics carry over?",
+    "a": "Figma's migration page does not say. Check them yourself before you move the address."
+  },
+  {
+    "q": "Can I go back to the Sites version?",
+    "a": "It stays live until you transfer the address. Transferring is permanent, and Sites closes on 1 February 2027 either way."
+  }
+];
+---
+
+<Layout
+  title="Moved to Figma Make and it looks different?"
+  description="Figma Make rebuilds a Figma Sites site with AI, so it can differ. What to check before you publish and move your address, and what to do if it is off."
+>
+  <Hero
+    eyebrow="Figma Sites"
+    title="My site looks different after Move to Make"
+    lede="Make rebuilds your site with AI, so differences are expected. Check it before you publish or move your address."
+  >
+    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
+  </Hero>
+
+  <Answer
+    question="Why does my Figma Sites site look different in Figma Make?"
+    answer="Because Make does not copy the site, it rebuilds it with AI. Figma says the result may differ and to review every page before publishing. Your Sites version stays live while you check, until you transfer the address or 1 February 2027 arrives."
+  />
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">What to check, page by page</h2>
+    <ul class="list-disc pl-5 space-y-3 text-ff-ink">
+      <li>Desktop, tablet and phone widths.</li>
+      <li>Every link, including menus and buttons.</li>
+      <li>Forms: send a test entry and confirm it arrives.</li>
+      <li>Animations and scroll effects.</li>
+      <li>Fonts, images and any CMS items.</li>
+    </ul>
+  </Section>
+
+  <Section tone="surface">
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">How to fix what is off</h2>
+    <p class="text-ff-ink">You can edit in Make with the edit and draw tools, annotations or prompts. Prompts use AI credits; the move itself does not. If a page is far off, Figma suggests copying its desktop, tablet and phone frames into the Make chat and saying which is which.</p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-4">If you only need your design shown as you made it</h2>
+    <p class="text-ff-ink">If the site was a portfolio or case study, you may not need a rebuild. <a class="text-ff-brand-hover underline" href="/figma-portfolio">Publish the Figma prototype</a> with Figmafolio and visitors see your own frames and interactions, not a new version of them. It does not build web pages or forms. Free for 7 days, then from $3 a month.</p>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink mb-6">Questions</h2>
+    <Faq items={faq} />
+    <h3 class="mt-8 text-lg font-semibold text-ff-ink">Sources</h3>
+    <ul class="mt-2 space-y-1 text-sm">
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45691199003799-Figma-Sites-beta-coming-to-a-close">Figma Sites beta coming to a close (Figma Help Center)</a></li>
+      <li><a class="text-ff-brand-hover underline" href="https://help.figma.com/hc/en-us/articles/45703522523287-Migrate-Figma-Sites-files-to-Figma-Make">Migrate Figma Sites files to Figma Make (Figma Help Center)</a></li>
+    </ul>
+    <div class="mt-4"><LastChecked date="2026-12-23" /></div>
+  </Section>
+
+  <Section width="wide">
+    <Cta />
+  </Section>
+</Layout>
