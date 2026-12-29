@@ -3,6 +3,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/kit/Hero.astro";
 import Answer from "@/components/kit/Answer.astro";
+import NextStep from "@/components/kit/NextStep.astro";
 import Section from "@/components/kit/Section.astro";
 import Button from "@/components/kit/Button.astro";
 import Faq from "@/components/kit/Faq.astro";
@@ -35,7 +36,7 @@ const faq = [
     title="My site looks different after Move to Make"
     lede="Make rebuilds your site with AI, so differences are expected. Check it before you publish or move your address."
   >
-    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href={APP_SIGNUP_URL}>Put my design online</Button>
     <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
   </Hero>
 
@@ -43,6 +44,8 @@ const faq = [
     question="Why does my Figma Sites site look different in Figma Make?"
     answer="Because Make does not copy the site, it rebuilds it with AI. Figma says the result may differ and to review every page before publishing. Your Sites version stays live while you check, until you transfer the address or 1 February 2027 arrives."
   />
+
+  <NextStep />
 
   <Section>
     <h2 class="text-2xl font-semibold text-ff-ink mb-4">What to check, page by page</h2>

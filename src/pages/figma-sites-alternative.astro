@@ -4,6 +4,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/kit/Hero.astro";
 import Answer from "@/components/kit/Answer.astro";
+import NextStep from "@/components/kit/NextStep.astro";
 import Section from "@/components/kit/Section.astro";
 import Button from "@/components/kit/Button.astro";
 import Card from "@/components/kit/Card.astro";
@@ -54,7 +55,7 @@ const faq = [
     title="Figma Sites alternatives"
     lede="Figma Sites closes on 1 February 2027. Here are your options, and where Figmafolio fits. It does one smaller job than a site builder: it puts a Figma prototype online with a link to share."
   >
-    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href={APP_SIGNUP_URL}>Put my design online</Button>
     <Button href="/is-figma-sites-shutting-down" variant="secondary">Is Figma Sites shutting down?</Button>
   </Hero>
 
@@ -62,6 +63,8 @@ const faq = [
     question="What are the alternatives to Figma Sites?"
     answer="Figma Sites closes on 1 February 2027. Figma's own route is its free move to Figma Make. Other routes are a different site builder, or, for a prototype that you only need online, Figmafolio. For one job. Figma Sites builds real, responsive web pages. Figmafolio puts the Figma prototype you already have online as a shareable site, as you built it, and does not build pages. Free for 7 days, then from $3 a month."
   />
+
+  <NextStep />
 
   <Section width="wide">
     <h2 class="text-2xl font-semibold text-ff-ink mb-4">Your options now that Sites is closing</h2>

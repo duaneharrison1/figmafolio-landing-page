@@ -12,6 +12,7 @@ import ComparisonTable from "@/components/kit/ComparisonTable.astro";
 import LastChecked from "@/components/kit/LastChecked.astro";
 import PriceLine from "@/components/kit/PriceLine.astro";
 import Cta from "@/components/kit/Cta.astro";
+import NextStep from "@/components/kit/NextStep.astro";
 import PlanCard from "@/components/kit/PlanCard.astro";
 
 // Token names only: the swatches read the live value, so this page never holds a colour.
@@ -116,4 +117,8 @@ const colours = [
   <Section width="wide">
     <Cta />
   </Section>
+  <Section>
+    <h2 class="text-2xl font-semibold text-ff-ink">Next step (shutdown pages, right after the answer)</h2>
+  </Section>
+  <NextStep />
 </Layout>

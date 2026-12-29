@@ -3,6 +3,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/kit/Hero.astro";
 import Answer from "@/components/kit/Answer.astro";
+import NextStep from "@/components/kit/NextStep.astro";
 import Section from "@/components/kit/Section.astro";
 import Button from "@/components/kit/Button.astro";
 import Faq from "@/components/kit/Faq.astro";
@@ -27,7 +28,7 @@ const faq = [
     title="Back up a Figma Sites site"
     lede="Before Figma Sites closes on 1 February 2027, save what you can. Here is what Figma's own pages say you can keep."
   >
-    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href={APP_SIGNUP_URL}>Put my design online</Button>
     <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
   </Hero>
 
@@ -35,6 +36,8 @@ const faq = [
     question="How do I back up a Figma Sites site?"
     answer="Copy your frames or components from the Sites file into a Figma Design file before 1 February 2027. Move the site to Figma Make if you want it to stay live. Figma's closing pages do not describe a way to export the site as code, so save your own text, images and domain settings too."
   />
+
+  <NextStep />
 
   <Section>
     <h2 class="text-2xl font-semibold text-ff-ink mb-4">What to save</h2>

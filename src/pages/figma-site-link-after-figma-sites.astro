@@ -3,6 +3,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/kit/Hero.astro";
 import Answer from "@/components/kit/Answer.astro";
+import NextStep from "@/components/kit/NextStep.astro";
 import Section from "@/components/kit/Section.astro";
 import Button from "@/components/kit/Button.astro";
 import Faq from "@/components/kit/Faq.astro";
@@ -35,7 +36,7 @@ const faq = [
     title="What happens to my figma.site link?"
     lede="It does not move on its own. You transfer it to a Figma Make site, or you give people a new address before 1 February 2027."
   >
-    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href={APP_SIGNUP_URL}>Put my design online</Button>
     <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
   </Hero>
 
@@ -43,6 +44,8 @@ const faq = [
     question="Does my figma.site link keep working after Figma Sites closes?"
     answer="Only if you act. Figma says Sites files that have not moved to Figma Make go offline on 1 February 2027. Publishing a Make site does not move the address by itself. You choose Transfer domain from Sites, which works for figma.site addresses and custom domains and cannot be undone."
   />
+
+  <NextStep />
 
   <Section>
     <h2 class="text-2xl font-semibold text-ff-ink mb-4">Keep the address: move to Figma Make</h2>
