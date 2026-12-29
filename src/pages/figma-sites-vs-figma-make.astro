@@ -3,6 +3,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/kit/Hero.astro";
 import Answer from "@/components/kit/Answer.astro";
+import NextStep from "@/components/kit/NextStep.astro";
 import Section from "@/components/kit/Section.astro";
 import Button from "@/components/kit/Button.astro";
 import Faq from "@/components/kit/Faq.astro";
@@ -27,14 +28,16 @@ const faq = [
     title="Figma Sites vs Figma Make"
     lede="Sites ends on 1 February 2027 and Make is where Figma is taking website creation. Here is how they differ."
   >
-    <Button href="/figma-sites-alternative">Figma Sites alternatives</Button>
-    <Button href={APP_SIGNUP_URL} variant="secondary">Start the 7-day trial</Button>
+    <Button href={APP_SIGNUP_URL}>Put my design online</Button>
+    <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
   </Hero>
 
   <Answer
     question="What is the difference between Figma Sites and Figma Make?"
     answer="Figma Sites builds websites on a design canvas and closes on 1 February 2027. Figma Make builds them by prompting, with a Payload CMS and code you can keep extending. Moving a Sites file to Make is free."
   />
+
+  <NextStep />
 
   <Section>
     <h2 class="text-2xl font-semibold text-ff-ink mb-4">The difference in one table</h2>

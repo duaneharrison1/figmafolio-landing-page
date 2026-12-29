@@ -3,6 +3,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/kit/Hero.astro";
 import Answer from "@/components/kit/Answer.astro";
+import NextStep from "@/components/kit/NextStep.astro";
 import Section from "@/components/kit/Section.astro";
 import Button from "@/components/kit/Button.astro";
 import Faq from "@/components/kit/Faq.astro";
@@ -27,7 +28,7 @@ const faq = [
     title="Move a Figma Sites portfolio"
     lede="If your portfolio lives on Figma Sites, it goes offline on 1 February 2027 unless you move it. Here are the routes."
   >
-    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href={APP_SIGNUP_URL}>Put my design online</Button>
     <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
   </Hero>
 
@@ -35,6 +36,8 @@ const faq = [
     question="Where do I move my Figma Sites portfolio?"
     answer="Three routes. Press Move to Make to have Figma rebuild it, rebuild it in another site builder, or publish your Figma prototype with Figmafolio and keep your own domain. Move your domain last, once the new site is live."
   />
+
+  <NextStep />
 
   <Section>
     <h2 class="text-2xl font-semibold text-ff-ink mb-4">Three ways to move a portfolio</h2>

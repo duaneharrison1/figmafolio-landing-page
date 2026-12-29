@@ -3,6 +3,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/kit/Hero.astro";
 import Answer from "@/components/kit/Answer.astro";
+import NextStep from "@/components/kit/NextStep.astro";
 import Section from "@/components/kit/Section.astro";
 import Button from "@/components/kit/Button.astro";
 import Faq from "@/components/kit/Faq.astro";
@@ -27,7 +28,7 @@ const faq = [
     title="Figma Sites vs Figmafolio"
     lede="Figma Sites closes on 1 February 2027. Figmafolio was already live before Sites launched and is still here. They do different jobs."
   >
-    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href={APP_SIGNUP_URL}>Put my design online</Button>
     <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
   </Hero>
 
@@ -35,6 +36,8 @@ const faq = [
     question="What is the difference between Figma Sites and Figmafolio?"
     answer="Figma Sites builds web pages from a design and closes on 1 February 2027. Figmafolio publishes the Figma prototype you already made as a live site, with its own interactions, a password if you want one, and your own domain. For a portfolio or case study that is a prototype, Figmafolio is the simpler route. For a CMS and editable pages, use a site builder."
   />
+
+  <NextStep />
 
   <Section>
     <h2 class="text-2xl font-semibold text-ff-ink mb-4">Side by side</h2>

@@ -3,6 +3,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/kit/Hero.astro";
 import Answer from "@/components/kit/Answer.astro";
+import NextStep from "@/components/kit/NextStep.astro";
 import Section from "@/components/kit/Section.astro";
 import Button from "@/components/kit/Button.astro";
 import Faq from "@/components/kit/Faq.astro";
@@ -35,7 +36,7 @@ const faq = [
     title="What if I miss the Figma Sites deadline?"
     lede="Your site goes offline on 1 February 2027, but Figma says you can still move it to Make afterwards. Copying the design out has to happen before."
   >
-    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href={APP_SIGNUP_URL}>Put my design online</Button>
     <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
   </Hero>
 
@@ -43,6 +44,8 @@ const faq = [
     question="Can I get my Figma Sites site back after 1 February 2027?"
     answer="Partly. Figma says unmoved Sites files go offline that day and can no longer be opened. You can still move a site to Figma Make later, and it stays offline until you move and publish it. Copying frames into a Figma Design file has to be done before the date."
   />
+
+  <NextStep />
 
   <Section>
     <h2 class="text-2xl font-semibold text-ff-ink mb-4">Before 1 February: ten minutes of insurance</h2>

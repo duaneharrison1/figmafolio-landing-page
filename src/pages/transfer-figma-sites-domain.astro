@@ -3,6 +3,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/kit/Hero.astro";
 import Answer from "@/components/kit/Answer.astro";
+import NextStep from "@/components/kit/NextStep.astro";
 import Section from "@/components/kit/Section.astro";
 import Button from "@/components/kit/Button.astro";
 import Faq from "@/components/kit/Faq.astro";
@@ -27,14 +28,16 @@ const faq = [
     title="Transfer your Figma Sites domain"
     lede="Moving a site to Make does not move its address. Here is the extra step."
   >
-    <Button href="/figma-sites-alternative">Figma Sites alternatives</Button>
-    <Button href={APP_SIGNUP_URL} variant="secondary">Start the 7-day trial</Button>
+    <Button href={APP_SIGNUP_URL}>Put my design online</Button>
+    <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
   </Hero>
 
   <Answer
     question="How do I keep my domain when Figma Sites closes?"
     answer="Move the site to Figma Make, review and publish it, then open Publish in the original Sites file and choose Transfer domain. This works for custom domains and figma.site addresses. It is permanent and unpublishes the old site."
   />
+
+  <NextStep />
 
   <Section>
     <h2 class="text-2xl font-semibold text-ff-ink mb-4">Steps</h2>

@@ -3,6 +3,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/kit/Hero.astro";
 import Answer from "@/components/kit/Answer.astro";
+import NextStep from "@/components/kit/NextStep.astro";
 import Section from "@/components/kit/Section.astro";
 import Button from "@/components/kit/Button.astro";
 import Faq from "@/components/kit/Faq.astro";
@@ -27,7 +28,7 @@ const faq = [
     title="Is Figma Make hosting free?"
     lede="Figma says hosting for Make sites is free for now. Pricing is not final, so here is what is known."
   >
-    <Button href={APP_SIGNUP_URL}>Start the 7-day trial</Button>
+    <Button href={APP_SIGNUP_URL}>Put my design online</Button>
     <Button href="/figma-sites-alternative" variant="secondary">Figma Sites alternatives</Button>
   </Hero>
 
@@ -35,6 +36,8 @@ const faq = [
     question="Is Figma Make hosting free?"
     answer="For now, yes. Figma says hosting for Figma Make sites is free and that it will announce pricing before that changes. Moving a Sites file to Make is free and uses no credits. Prompts you send in Make use AI credits, and editing CMS content in the admin panel is free."
   />
+
+  <NextStep />
 
   <Section>
     <h2 class="text-2xl font-semibold text-ff-ink mb-4">What is free and what is not</h2>

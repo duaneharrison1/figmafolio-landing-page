@@ -139,19 +139,37 @@ const jsonLd = [
       }
     </style>
     <script is:inline>
-      // Tell the app which page a sign-up link was clicked on (?from=/page), so the admin's
-      // Acquisition tab can show which pages bring sign-ups. Path only, nothing personal.
-      document.addEventListener("click", function (e) {
-        var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-        if (!a) return;
+      // Tell the app where a sign-up came from, so the admin can show which pages and sites bring customers:
+      //   from = the page the link was clicked on
+      //   fp   = the first page this person opened here, fs = the site that sent them (google.com, chatgpt.com, direct)
+      // Page paths and a site name only, nothing personal. The first visit is kept in this browser and is not
+      // recorded when the browser asks not to be tracked.
+      (function () {
+        var KEY = "ff_site_first", first = null;
         try {
-          var u = new URL(a.href, location.href);
-          if (u.hostname === "app.figmafolio.com" && !u.searchParams.has("from")) {
-            u.searchParams.set("from", location.pathname.slice(0, 60));
-            a.href = u.toString();
+          if (!navigator.globalPrivacyControl && navigator.doNotTrack !== "1") {
+            first = JSON.parse(localStorage.getItem(KEY) || "null");
+            if (!first) {
+              var q = new URLSearchParams(location.search), host = "";
+              try { host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+              if (/(^|\.)figmafolio\.com$/.test(host)) host = "";
+              first = { p: location.pathname.slice(0, 60), s: (q.get("utm_source") || host || "direct").slice(0, 60) };
+              localStorage.setItem(KEY, JSON.stringify(first));
+            }
           }
-        } catch (err) {}
-      }, true);
+        } catch (e) {}
+        document.addEventListener("click", function (e) {
+          var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+          if (!a) return;
+          try {
+            var u = new URL(a.href, location.href);
+            if (u.hostname !== "app.figmafolio.com") return;
+            if (!u.searchParams.has("from")) u.searchParams.set("from", location.pathname.slice(0, 60));
+            if (first && first.p && first.s) { u.searchParams.set("fp", first.p); u.searchParams.set("fs", first.s); }
+            a.href = u.toString();
+          } catch (err) {}
+        }, true);
+      })();
     </script>
   </body>
 </html>
